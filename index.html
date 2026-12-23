@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Abboju Hasritha</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio of an Electronics and Communication Engineering student interested in VLSI and semiconductors. Covers education, skills, an Auto Counting Machine project with a counting simulation, and contact links. Dark chip and circuit board styling with a light theme toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a chip datasheet brought to life. Hero = text + chip package holding the photo; sections stack on a PCB grid. */
+:root{--bg:#050816;--panel:rgba(16,24,52,.62);--solid:#0b1230;--line:rgba(96,150,255,.22);--fg:#e8edfb;--muted:#9aa8cc;--blue:#3b82ff;--cyan:#22e0ff;--violet:#9d6bff;--grid:rgba(80,130,255,.07);--glow:0 0 32px rgba(34,224,255,.18);color-scheme:dark;
+--display:'Chakra Petch',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-theme="light"]{--bg:#f4f7ff;--panel:rgba(255,255,255,.82);--solid:#fff;--line:rgba(30,70,170,.18);--fg:#0b1334;--muted:#4a5785;--blue:#1d5fe0;--cyan:#007c99;--violet:#6b35d6;--grid:rgba(30,80,200,.08);--glow:0 8px 28px rgba(30,70,170,.12);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:8px}
+h3{font-size:1.25rem}h4{font-size:1rem;color:var(--cyan)}
+p{margin:0 0 14px}a{color:var(--cyan)}
+section{padding-block:72px}
+.ref{font:500 .8rem var(--mono);color:var(--violet);letter-spacing:.06em}
+.sub{color:var(--muted);margin-bottom:32px;max-width:62ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;backdrop-filter:blur(10px);min-width:0;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.hov:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:var(--glow)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.nav{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:600 1rem var(--display);color:var(--fg);text-decoration:none;white-space:nowrap}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;border:1.5px solid var(--cyan);color:var(--cyan);box-shadow:var(--glow)}
+nav{display:flex;gap:2px;margin:0 auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.86rem;padding:6px 8px;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a.on{color:var(--fg);border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .9rem var(--display);padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(100deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
+.icon{width:40px;height:40px;padding:0}
+.icon svg{width:20px;height:20px;fill:currentColor}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#burger{display:none}
+.tools{display:flex;gap:8px}
+@media(max-width:1180px){#burger{display:inline-flex}.tools{margin-left:auto}nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--solid);padding:10px 16px 18px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:10px 4px;font-size:1rem}}
+@media(max-width:620px){.tools .res,.brand span.n{display:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:56px}
+.hero>*{min-width:0}
+.hi{font:500 1rem var(--mono);color:var(--cyan)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);background:linear-gradient(100deg,var(--fg) 30%,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 12px}
+.role{font:600 1.1rem var(--display)}
+.type{font:500 1rem var(--mono);color:var(--violet);min-height:1.8em;margin-bottom:14px}
+.type::after{content:"▌";animation:blink 1s steps(1) infinite}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stage{position:relative;width:100%;max-width:430px;margin:0 auto;aspect-ratio:1}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.die{position:absolute;inset:22%;border-radius:16px;background:var(--solid);border:1.5px solid var(--cyan);box-shadow:0 0 50px rgba(34,224,255,.28),inset 0 0 30px rgba(157,107,255,.25);display:grid;place-items:center;overflow:hidden;text-align:center;font:500 .75rem var(--mono);color:var(--muted)}
+.die img{width:100%;height:100%;object-fit:cover}
+.tr{fill:none;stroke:var(--line);stroke-width:2}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-dasharray:18 220;animation:run 3.2s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
+.float{animation:float 6s ease-in-out infinite}
+#wave{width:100%;height:92px;display:block;margin-top:14px}
+@keyframes run{from{stroke-dashoffset:238}to{stroke-dashoffset:0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes blink{50%{opacity:0}}
+.two{display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:start}
+.two>*{min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0;list-style:none}
+.tags li,.badge{font:500 .78rem var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.badge{display:inline-block;color:var(--cyan);border-color:var(--cyan)}
+.timeline{border-left:2px solid var(--line);padding-left:26px;position:relative}
+.timeline::before{content:"";position:absolute;left:-8px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0}
+dt{font:500 .75rem var(--mono);color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+dd.todo{color:var(--muted);font-weight:400;font-style:italic}
+.skill{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.meter{display:flex;gap:3px;flex:none}
+.meter i{width:16px;height:7px;border-radius:2px;background:var(--line)}
+.meter i.f{background:linear-gradient(90deg,var(--blue),var(--cyan));animation:fill .9s ease both}
+@keyframes fill{from{transform:scaleX(.2)}}
+.cat h3{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cat svg{width:24px;height:24px;fill:none;stroke:var(--cyan);stroke-width:1.6;flex:none}
+.sim{display:grid;gap:12px}
+.belt{position:relative;height:120px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--solid)}
+.belt::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:6px;background:repeating-linear-gradient(90deg,var(--muted) 0 10px,transparent 10px 20px)}
+.beam{position:absolute;left:50%;top:0;bottom:24px;width:2px;background:var(--violet);box-shadow:0 0 12px var(--violet)}
+.beam.hit{background:var(--cyan);box-shadow:0 0 20px var(--cyan);width:4px}
+.box{position:absolute;bottom:24px;left:-50px;width:40px;height:40px;border:2px solid var(--cyan);border-radius:5px;background:var(--panel)}
+.seg{display:flex;justify-content:center;gap:10px;background:#02040c;border-radius:10px;padding:14px}
+.seg svg{width:44px;height:76px}
+.seg polygon{fill:#10233f}.seg polygon.lit{fill:#22e0ff;filter:drop-shadow(0 0 4px #22e0ff)}
+.flow{display:flex;align-items:stretch;margin:28px 0;list-style:none;padding:0}
+.flow li{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;font-size:.86rem;color:var(--muted)}
+.flow li b{display:block;color:var(--fg);font-family:var(--display);font-size:.95rem}
+.flow li.link{flex:0 0 30px;border:0;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat;position:relative;padding:0}
+.link::after{content:"";position:absolute;top:calc(50% - 4px);left:0;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:hop 1.4s linear infinite}
+@keyframes hop{to{left:22px}}
+@keyframes drop{to{top:22px}}
+@media(max-width:900px){.hero,.two{grid-template-columns:1fr}.flow{flex-direction:column}.flow li.link{flex-basis:28px;background-size:2px 100%}.link::after{left:calc(50% - 4px);top:0;animation-name:drop}}
+details{margin-top:18px}
+summary{display:inline-flex;list-style:none}summary::-webkit-details-marker{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:12px}
+figure{margin:0}
+.ph{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;font:500 .8rem var(--mono);color:var(--muted);overflow:hidden;text-align:center;padding:8px}
+.ph img{width:100%;height:100%;object-fit:cover}
+figcaption{font-size:.85rem;margin-top:6px}
+.empty{border-style:dashed}
+.empty p,.muted{color:var(--muted)}
+ul.plain{padding-left:18px;margin:8px 0}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--solid);border:1px solid var(--cyan);border-radius:8px;padding:10px 16px;z-index:30;width:max-content;max-width:calc(100% - 32px);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="logo">AH</span><span class="n">Abboju Hasritha</span></a>
+  <nav id="menu" aria-label="Main">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+   <a class="btn pri res" data-resume href="#">Download Resume</a>
+   <button class="btn icon" id="theme" aria-label="Switch to light theme">☀</button>
+   <button class="btn icon" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+<section id="home" class="hero">
+ <div>
+  <p class="hi">Hello, I'm</p>
+  <h1>Abboju Hasritha</h1>
+  <p class="role">Electronics &amp; Communication Engineering Student | Aspiring VLSI Engineer</p>
+  <div class="type" id="typed" aria-live="off">Aspiring VLSI Engineer</div>
+  <p class="muted">I am a passionate third-year Electronics and Communication Engineering student at Vaagdevi Engineering College, with a strong interest in VLSI Design, Digital Electronics, Semiconductor Technology, and Embedded Systems. I enjoy exploring electronic systems, understanding hardware-level concepts, and developing practical engineering solutions.</p>
+  <div class="row">
+   <a class="btn pri" href="#projects">Explore My Projects</a>
+   <a class="btn" data-resume href="#">Download Resume</a>
+   <a class="btn" href="#contact">Contact Me</a>
+  </div>
+  <div class="row social" style="margin-top:18px"></div>
+ </div>
+ <div>
+  <div class="stage">
+   <svg viewBox="0 0 400 400" aria-hidden="true">
+    <g id="traces"></g>
+    <g class="float" fill="none" stroke="var(--violet)" stroke-width="2"><path d="M20 58h12l4-8 8 16 8-16 8 16 4-8h12"/><path d="M330 340v-12m-12 0h24m-24-8h24m-12 0v-12"/></g>
+   </svg>
+   <div class="die" id="photo">Profile photo</div>
+  </div>
+  <canvas id="wave" aria-label="Animated clock, sensor pulse and count waveforms" role="img"></canvas>
+ </div>
+</section>
+
+<section id="about">
+ <div class="ref">U1 · PROFILE</div><h2>About Me</h2>
+ <div class="two">
+  <div>
+   <p>I'm Abboju Hasritha, a third-year Electronics and Communication Engineering student at Vaagdevi Engineering College. I am passionate about understanding how electronic systems work and exploring technologies that power modern semiconductor devices.</p>
+   <p>My primary interests include VLSI Design, Digital Electronics, RTL Design, Semiconductor Technology, and Embedded Systems.</p>
+   <p>I enjoy learning through practical projects, academic experiments, technical workshops, and exploring emerging engineering technologies.</p>
+   <p>I have completed an academic project titled Auto Counting Machine, which helped me explore electronics, sensing mechanisms, and automated counting concepts.</p>
+   <p>My career goal is to become a skilled VLSI Engineer and contribute to the semiconductor industry by developing efficient and innovative electronic systems.</p>
+   <ul class="tags"><li>VLSI Design</li><li>Digital Electronics</li><li>RTL Design</li><li>Verilog HDL</li><li>Semiconductor Technology</li><li>CMOS Fundamentals</li><li>FPGA Technology</li><li>Embedded Systems</li></ul>
+  </div>
+  <div class="card" style="text-align:center">
+   <svg viewBox="0 0 220 220" style="width:100%;max-width:260px" role="img" aria-label="Microchip illustration">
+    <g stroke="var(--muted)" stroke-width="5"><path d="M70 20v30M95 20v30M120 20v30M145 20v30M70 170v30M95 170v30M120 170v30M145 170v30M20 70h30M20 95h30M20 120h30M20 145h30M170 70h30M170 95h30M170 120h30M170 145h30"/></g>
+    <rect x="48" y="48" width="124" height="124" rx="10" fill="var(--solid)" stroke="var(--cyan)" stroke-width="2"/>
+    <g class="float"><rect x="78" y="78" width="64" height="64" rx="4" fill="none" stroke="var(--violet)" stroke-width="2"/><path class="pulse" d="M84 94h22v16h26M84 126h30v-8h20"/><text x="110" y="162" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="monospace">AH-ECE</text></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="education">
+ <div class="ref">U2 · ACADEMICS</div><h2>Education</h2>
+ <div class="timeline"><div class="card">
+  <h3>🎓 Vaagdevi Engineering College</h3>
+  <p class="muted">Bachelor of Technology (B.Tech), Electronics and Communication Engineering</p>
+  <dl id="edu"></dl>
+  <h4>Relevant coursework</h4>
+  <ul class="tags"><li>Digital Electronics</li><li>Analog Electronics</li><li>Electronic Devices and Circuits</li><li>Signals and Systems</li><li>Microprocessors and Microcontrollers</li><li>Communication Systems</li><li>VLSI Design</li></ul>
+ </div></div>
+</section>
+
+<section id="skills">
+ <div class="ref">U3 · CAPABILITIES</div><h2>Technical Skills</h2>
+ <p class="sub">Signal bars show current level: one bar is learning, two is familiar, three is confident.</p>
+ <div class="grid" id="skillGrid"></div>
+</section>
+
+<section id="projects">
+ <div class="ref">U4 · BUILD LOG</div><h2>Projects</h2>
+ <p class="sub">Electronics and Communication Engineering / Embedded Systems</p>
+ <article class="card">
+  <div class="two">
+   <div>
+    <span class="badge">Completed Project</span>
+    <h3 style="font-size:1.8rem;margin:12px 0">Auto Counting Machine</h3>
+    <p>Auto Counting Machine is an electronics-based automation project developed to automatically detect and count objects passing through a sensing area.</p>
+    <p>The main objective of this project is to reduce manual counting effort and improve the efficiency of object-counting operations. The system uses an electronic sensing mechanism to identify objects and increment the count automatically.</p>
+    <p>Whenever an object is detected, the counting system updates the total count and displays the result digitally. This project demonstrates the practical application of electronic components, sensing techniques, digital counting concepts, and automation.</p>
+    <p>The project helped me understand the integration of electronic hardware and counting logic to develop a practical automated system.</p>
+    <ul class="tags"><li>Sensing</li><li>Digital counting</li><li>Embedded systems</li><li>Automation</li></ul>
+    <h4 style="margin-top:18px">Main features</h4>
+    <ul class="plain"><li>Automatic object detection</li><li>Real-time counting</li><li>Digital count display</li><li>Reduced manual counting</li><li>Simple and user-friendly operation</li><li>Practical electronics implementation</li></ul>
+   </div>
+   <div class="sim">
+    <div class="ph" id="cover">Project photo</div>
+    <div class="belt" id="belt"><div class="beam" id="beam"></div></div>
+    <div class="seg" id="seg" role="img" aria-label="Count 0"></div>
+    <div class="row"><button class="btn pri" id="send">Send an object</button><button class="btn" id="reset">Reset count</button></div>
+    <small class="muted">A simulation of the counting idea, not a recording of the built hardware.</small>
+   </div>
+  </div>
+  <h4 style="margin-top:28px">Working principle</h4>
+  <p class="muted">Object → Sensor Detection → Signal Processing → Counting Logic → Digital Display</p>
+  <ol class="flow">
+   <li><b>1. Object detection</b>A sensor detects an object passing through the sensing area.</li><li class="link" aria-hidden="true"></li>
+   <li><b>2. Signal generation</b>The sensor produces an electrical signal when an object is detected.</li><li class="link" aria-hidden="true"></li>
+   <li><b>3. Signal processing</b>The electronic control system receives and processes the detection signal.</li><li class="link" aria-hidden="true"></li>
+   <li><b>4. Counting operation</b>The counter increments whenever a valid object detection occurs.</li><li class="link" aria-hidden="true"></li>
+   <li><b>5. Display output</b>The updated count is displayed on a digital display.</li>
+  </ol>
+  <div class="row" id="projLinks"></div>
+  <details>
+   <summary class="btn">View Project Details</summary>
+   <div class="grid" style="margin-top:18px">
+    <div><h4>Objectives</h4><ul class="plain"><li>Develop an automatic object-counting system</li><li>Reduce manual counting effort</li><li>Detect objects using an electronic sensing mechanism</li><li>Maintain an updated object count</li><li>Display the count digitally</li><li>Understand practical electronics and automation concepts</li></ul></div>
+    <div><h4>My role and learning outcomes</h4><ul class="plain"><li>Participated in developing the automatic counting system</li><li>Worked on electronic circuit design and component integration</li><li>Explored sensor-based object detection</li><li>Understood automated counting mechanisms</li><li>Participated in testing and verifying system functionality</li></ul></div>
+    <div><h4>Applications</h4><ul class="plain"><li>Industrial object counting</li><li>Production-line monitoring</li><li>Inventory management</li><li>Packaging systems</li><li>Automated counting applications</li></ul></div>
+   </div>
+   <h4 style="margin-top:12px">Components used</h4>
+   <dl id="parts"></dl>
+   <h4>Gallery</h4>
+   <div class="gallery" id="gallery"></div>
+  </details>
+ </article>
+ <h3 style="margin:36px 0 6px">Future projects</h3>
+ <p class="muted">Planned areas. None of these are completed projects yet.</p>
+ <div class="grid" id="future"></div>
+</section>
+
+<section id="experience"><div class="ref">U5 · PRACTICE</div><h2>Experience</h2><div class="grid" id="expList"></div></section>
+<section id="certifications"><div class="ref">U6 · CREDENTIALS</div><h2>Certifications</h2><div class="grid" id="certList"></div></section>
+
+<section id="contact">
+ <div class="ref">J1 · I/O</div><h2>Contact</h2>
+ <p class="sub">Open to conversations about VLSI, semiconductor and electronics internships.</p>
+ <div class="card">
+  <dl>
+   <div><dt>Email</dt><dd id="mail">hasrithaabboju2007@gmail.com</dd></div>
+   <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hasritha-abboju-8050403ba?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">hasritha-abboju</a></dd></div>
+  </dl>
+  <div class="row"><a class="btn pri" href="mailto:hasrithaabboju2007@gmail.com">Send email</a><button class="btn" id="copy">Copy email address</button></div>
+  <div class="row social" style="margin-top:18px"></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> Abboju Hasritha · Electronics &amp; Communication Engineering</div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE. Leave "" for anything you don't have yet. ===== */
+const CONFIG = {
+  github: "https://github.com/hasrithaabboju2007", // https://github.com/your-username
+  resume: "",            // e.g. "resume.pdf" (put the file next to index.html)
+  photo: "",             // e.g. "photo.jpg"
+  gradYear: "",
+  cgpa: "",
+  parts: {"Microcontroller":"", "Sensor":"", "Display (LCD / 7-segment)":"", "Power supply":"", "Electronic components":"", "Programming language":""},
+  projectImage: "",
+  gallery: {"Working model":"", "Circuit diagram":"", "Hardware setup":"", "Output display":""},
+  projectRepo: "",       // button appears only when filled
+  projectDocs: "",       // button appears only when filled
+  experience: [],        // {title:"", org:"", period:"", about:""}
+  certifications: []     // {title:"", issuer:"", year:"", link:""}
+};
+/* Skill level: 1 = Learning, 2 = Familiar, 3 = Confident */
+const SKILLS = {
+  "VLSI and Digital Design":[["VLSI Fundamentals",1],["Digital Logic Design",1],["RTL Design Fundamentals",1],["Verilog HDL",1],["CMOS Fundamentals",1],["FPGA Fundamentals",1]],
+  "Electronics":[["Analog Electronics",1],["Digital Electronics",1],["Electronic Devices and Circuits",1],["Circuit Analysis",1],["Microprocessors",1],["Microcontrollers",1]],
+  "Programming Languages":[["Python",1],["C",1],["C++",1],["Verilog HDL",1]],
+  "EDA and Engineering Tools":[["Xilinx Vivado",1],["ModelSim",1],["Cadence Virtuoso (Learning)",1],["MATLAB",1],["LTspice",1],["Proteus",1]],
+  "Other Skills":[["Problem Solving",1],["Circuit Debugging",1],["Hardware Design Fundamentals",1],["Technical Documentation",1],["Team Collaboration",1]]
+};
+const ICONS = ['<rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>','<path d="M2 12h4l2-5 4 10 4-10 2 5h4"/>','<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>','<path d="M3 4h18v14H3zM7 14l3-4 3 2 4-5M8 22h8"/>','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timer;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(timer); timer=setTimeout(()=>t.hidden=true,3000); }
+
+/* theme */
+function setTheme(t){ document.documentElement.dataset.theme=t; $("#theme").textContent=t==="dark"?"☀":"☾"; $("#theme").setAttribute("aria-label","Switch to "+(t==="dark"?"light":"dark")+" theme"); }
+let saved="dark"; try{ saved=localStorage.getItem("ah-theme")||"dark"; }catch(e){}
+setTheme(saved);
+$("#theme").onclick=()=>{ const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; setTheme(t); try{localStorage.setItem("ah-theme",t)}catch(e){} };
+
+/* menu and active section */
+const menu=$("#menu"), burger=$("#burger");
+const shut=()=>{menu.classList.remove("open");burger.setAttribute("aria-expanded","false")};
+burger.onclick=()=>burger.setAttribute("aria-expanded",menu.classList.toggle("open"));
+menu.onclick=e=>{ if(e.target.tagName==="A") shut(); };
+addEventListener("keydown",e=>{ if(e.key==="Escape") shut(); });
+function spy(){ const secs=$$("main section"); let cur=secs[0].id; secs.forEach(s=>{ if(s.getBoundingClientRect().top<160) cur=s.id; }); if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur="contact"; $$("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+cur)); }
+addEventListener("scroll",spy,{passive:true}); spy();
+
+/* resume */
+$$("[data-resume]").forEach(a=>{ if(CONFIG.resume){ a.href=CONFIG.resume; a.setAttribute("download",""); } else a.onclick=e=>{e.preventDefault();toast("The resume hasn't been added yet. Please ask by email.")}; });
+
+/* social icons */
+const SOC=[["GitHub",CONFIG.github,'<path transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>'],
+ ["LinkedIn","https://www.linkedin.com/in/hasritha-abboju-8050403ba?utm_source=share_via&utm_content=profile&utm_medium=member_android",'<path d="M4 9h4v12H4zM6 3a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 6 3zM10 9h3.8v1.7c.6-1 1.9-2 3.8-2 3 0 3.4 2 3.4 4.7V21h-4v-6.8c0-1.3 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V21H10z"/>'],
+ ["Email","mailto:hasrithaabboju2007@gmail.com",'<path d="M3 5h18v14H3zm2 2v.5l7 5 7-5V7zm14 3-7 5-7-5v7h14z"/>']];
+$$(".social").forEach(box=>SOC.forEach(([n,url,path])=>{ const a=el(url?"a":"button","btn icon"); a.setAttribute("aria-label",n); a.title=n; a.innerHTML='<svg viewBox="0 0 24 24">'+path+'</svg>'; if(!url) a.onclick=()=>toast(n+" link hasn't been added yet."); else { a.href=url; if(url.startsWith("http")){a.target="_blank";a.rel="noopener";} } box.append(a); }));
+$("#copy").onclick=()=>{ const fail=()=>{getSelection().selectAllChildren($("#mail"));toast("Address selected. Copy it from the card.")}; try{navigator.clipboard.writeText($("#mail").textContent).then(()=>toast("Email address copied"),fail)}catch(e){fail()} };
+
+/* editable fields */
+function pairs(box,obj){ for(const [k,v] of Object.entries(obj)){ const d=el("div"); d.append(el("dt","",k),el("dd",v?"":"todo",v||"To be added")); box.append(d); } }
+pairs($("#edu"),{"Academic status":"Third year","Expected graduation":CONFIG.gradYear,"CGPA":CONFIG.cgpa});
+pairs($("#parts"),CONFIG.parts);
+function pic(box,src,alt){ if(!src) return; const i=el("img"); i.src=src; i.alt=alt; box.textContent=""; box.append(i); }
+pic($("#photo"),CONFIG.photo,"Portrait of Abboju Hasritha"); pic($("#cover"),CONFIG.projectImage,"Auto Counting Machine");
+for(const [name,src] of Object.entries(CONFIG.gallery)){ const f=el("figure"), p=el("div","ph","Photo to be added"); pic(p,src,name); f.append(p,el("figcaption","",name)); $("#gallery").append(f); }
+[["GitHub Repository",CONFIG.projectRepo],["Project Documentation",CONFIG.projectDocs]].forEach(([n,u])=>{ if(!u) return; const a=el("a","btn",n); a.href=u; a.target="_blank"; a.rel="noopener"; $("#projLinks").append(a); });
+["Verilog HDL Digital Design","FPGA-Based Implementation","Digital Logic Circuits","VLSI Mini Projects"].forEach(n=>{ const c=el("div","card empty"); c.append(el("span","badge","Placeholder"),el("h3","",n),el("p","","Details will be added when this work is done.")); $("#future").append(c); });
+function list(box,items,emptyText,meta){ if(!items.length){ const c=el("div","card empty"); c.append(el("p","",emptyText)); box.append(c); return; } items.forEach(x=>{ const c=el("div","card hov"); c.append(el("h3","",x.title),el("p","muted",meta(x))); if(x.about) c.append(el("p","",x.about)); if(x.link){const a=el("a","","View certificate"); a.href=x.link; a.target="_blank"; a.rel="noopener"; c.append(a);} box.append(c); }); }
+list($("#expList"),CONFIG.experience,"Internships, workshops and training will be listed here.",x=>[x.org,x.period].filter(Boolean).join(" · "));
+list($("#certList"),CONFIG.certifications,"Certifications will be listed here.",x=>[x.issuer,x.year].filter(Boolean).join(" · "));
+
+/* skills */
+Object.entries(SKILLS).forEach(([cat,items],i)=>{ const c=el("div","card hov cat"), h=el("h3"); h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i%ICONS.length]+'</svg>'; h.append(cat); c.append(h);
+ items.forEach(([n,l])=>{ const r=el("div","skill"), m=el("span","meter"); m.setAttribute("role","img"); m.setAttribute("aria-label",["Learning","Familiar","Confident"][l-1]); for(let k=1;k<=3;k++) m.append(el("i",k<=l?"f":"")); r.append(el("span","",n),m); c.append(r); }); $("#skillGrid").append(c); });
+
+/* typing */
+const roles=["Aspiring VLSI Engineer","Electronics Enthusiast","Digital Design Learner","Semiconductor Technology Enthusiast","Embedded Systems Explorer"];
+if(!calm){ let r=0,n=roles[0].length,dir=-1; (function tick(){ n+=dir; $("#typed").textContent=roles[r].slice(0,n); let w=dir<0?30:65; if(n===roles[r].length){dir=-1;w=1600} else if(n===0){dir=1;r=(r+1)%roles.length} setTimeout(tick,w); })(); }
+
+/* PCB traces around the chip */
+const NS="http://www.w3.org/2000/svg";
+["M140 92V50H60","M200 92V20","M260 92V60h70V30","M308 140h40V100h42","M308 200h82","M308 260h30v40h40","M260 308v72","M200 308v40h-40v40","M140 308v30H70v30","M92 260H40v50H10","M92 200H10","M92 140H60V100H20"].forEach((d,i)=>{ ["tr","pulse"].forEach(c=>{ const p=document.createElementNS(NS,"path"); p.setAttribute("d",d); p.setAttribute("class",c); if(c==="pulse") p.style.animationDelay=-(i*.55)+"s"; $("#traces").append(p); }); const end=document.createElementNS(NS,"path"); end.setAttribute("d",d.split(/(?=[HVhv])/)[0]+"h.1"); end.setAttribute("stroke","var(--cyan)"); end.setAttribute("stroke-width","9"); end.setAttribute("stroke-linecap","round"); $("#traces").append(end); });
+
+/* particles and waveforms */
+const sc=$("#stars"), sx=sc.getContext("2d"), wc=$("#wave"), wx=wc.getContext("2d");
+let W,H,stars=[],ww;
+function size(){ const d=Math.min(devicePixelRatio||1,2); W=sc.clientWidth; H=sc.clientHeight; sc.width=W*d; sc.height=H*d; sx.setTransform(d,0,0,d,0,0); ww=wc.clientWidth; wc.width=ww*d; wc.height=92*d; wx.setTransform(d,0,0,d,0,0); stars=Array.from({length:Math.min(130,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.18+.03})); }
+addEventListener("resize",size); size();
+function draw(t){ const css=getComputedStyle(document.documentElement), col=n=>css.getPropertyValue(n).trim();
+ sx.clearRect(0,0,W,H);
+ stars.forEach((s,i)=>{ if(!calm){ s.y-=s.v; if(s.y<0) s.y=H; } sx.globalAlpha=.35+.35*Math.sin(t/900+i); sx.fillStyle=col(i%3?"--cyan":"--violet"); sx.beginPath(); sx.arc(s.x,s.y,s.r,0,7); sx.fill(); });
+ wx.clearRect(0,0,ww,92); const off=calm?0:t/40;
+ [["CLK","--blue",x=>Math.floor(x/16)%2],["SENSE","--cyan",x=>x%128<40?1:0],["COUNT","--violet",x=>Math.floor(x/128)%2]].forEach(([n,c,f],row)=>{ const base=24+row*30; wx.fillStyle=col("--muted"); wx.font="10px monospace"; wx.fillText(n,0,base-4); wx.strokeStyle=col(c); wx.lineWidth=1.8; wx.beginPath(); for(let x=46;x<=ww;x++){ const y=base-f(Math.floor(x+off))*16; x===46?wx.moveTo(x,y):wx.lineTo(x,y); } wx.stroke(); });
+ if(!calm) requestAnimationFrame(draw); }
+requestAnimationFrame(draw);
+if(calm) $("#theme").addEventListener("click",()=>requestAnimationFrame(draw));
+
+/* counter simulation: two-digit seven-segment display */
+const SEG={a:"6,2 38,2 33,8 11,8",b:"40,4 40,36 34,33 34,10",c:"40,40 40,72 34,66 34,43",d:"6,74 38,74 33,68 11,68",e:"4,40 10,43 10,66 4,72",f:"4,4 10,10 10,33 4,36",g:"8,38 12,35 32,35 36,38 32,41 12,41"};
+const ON=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
+$("#seg").innerHTML=[0,1].map(()=>'<svg viewBox="0 0 44 76">'+Object.entries(SEG).map(([k,p])=>'<polygon data-s="'+k+'" points="'+p+'"/>').join("")+'</svg>').join("");
+let count=0;
+function show(){ const s=String(count).padStart(2,"0"); $$("#seg svg").forEach((v,i)=>v.querySelectorAll("polygon").forEach(p=>p.classList.toggle("lit",ON[+s[i]].includes(p.dataset.s)))); $("#seg").setAttribute("aria-label","Count "+count); }
+function send(){ const belt=$("#belt"), b=el("div","box"), beam=$("#beam"); belt.append(b); let start, hit=false;
+ (function move(t){ start??=t||performance.now(); const x=-50+((t||start)-start)*(calm?2:.17); b.style.left=x+"px"; const mid=belt.clientWidth/2, over=x+40>=mid&&x<=mid; beam.classList.toggle("hit",over); if(over&&!hit){hit=true;count=(count+1)%100;show()} if(x<belt.clientWidth) requestAnimationFrame(move); else b.remove(); })(); }
+let last=0;
+$("#send").onclick=()=>{ if(performance.now()-last>600){ last=performance.now(); send(); } };
+$("#reset").onclick=()=>{count=0;show()};
+show();
+$("#yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
